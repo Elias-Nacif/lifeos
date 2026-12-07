@@ -229,9 +229,10 @@ void main() {
       }
       await expectLater(find.byType(LifeOsApp), matchesGoldenFile('telas/$name.png'));
 
+      // O banco em memória é descartado junto com o teste (fechá-lo aqui
+      // pode travar esperando consultas agendadas no relógio simulado).
       await tester.pumpWidget(const SizedBox());
-      await tester.runAsync(() => db.close());
       await tester.pump(const Duration(seconds: 1));
-    });
+    }, timeout: const Timeout(Duration(minutes: 2)));
   }
 }

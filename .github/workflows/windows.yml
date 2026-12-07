@@ -181,6 +181,7 @@ jobs:
 
       - name: Capturar telas
         continue-on-error: true
+        timeout-minutes: 15
         env:
           LIFEOS_SCREENSHOTS: '1'
         run: flutter test test/screenshots_test.dart --update-goldens --reporter expanded
