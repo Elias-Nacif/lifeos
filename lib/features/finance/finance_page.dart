@@ -262,7 +262,7 @@ class _FinancePageState extends ConsumerState<FinancePage> {
   }
 
   Widget _stat(BuildContext context, String label, String value, Color? color) => SizedBox(
-        width: cw(context, 230, 150),
+        width: statWidth(context, 230),
         child: Card(
           child: Padding(
             padding: const EdgeInsets.all(14),

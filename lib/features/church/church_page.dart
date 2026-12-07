@@ -105,7 +105,7 @@ class PrayerTab extends ConsumerWidget {
       SectionCard(
         title: 'Hoje — ${formatWeekdayLong(now)}',
         icon: Icons.volunteer_activism_outlined,
-        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+        trailing: Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
           if (today.isNotEmpty)
             TextButton(
               onPressed: () async {

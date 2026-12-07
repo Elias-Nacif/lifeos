@@ -472,7 +472,7 @@ class _StatsTabState extends ConsumerState<_StatsTab> {
       Padding(padding: const EdgeInsets.all(6), child: Text(t, style: TextStyle(color: color)));
 
   Widget _stat(BuildContext context, String label, String value) => SizedBox(
-        width: cw(context, 180, 150),
+        width: statWidth(context, 180),
         child: Card(
           child: Padding(
             padding: const EdgeInsets.all(14),

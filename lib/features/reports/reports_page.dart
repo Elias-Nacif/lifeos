@@ -151,7 +151,7 @@ class _ReportBody extends StatelessWidget {
     final t = r.totals;
     final scheme = Theme.of(context).colorScheme;
     Widget stat(String label, String value, [Color? color]) => SizedBox(
-          width: cw(context, 190, 150),
+          width: statWidth(context, 190),
           child: Card(
             child: Padding(
               padding: const EdgeInsets.all(14),
@@ -240,7 +240,10 @@ class _ReportBody extends StatelessWidget {
                     borderData: FlBorderData(show: false),
                     titlesData: _titles((v) {
                       final i = v.toInt();
-                      return i >= 0 && i < areas.length ? areas[i].key.label.split(' ').first : '';
+                      if (i < 0 || i >= areas.length) return '';
+                      final l = areas[i].key.label.split(' ').first;
+                      // Celular: rótulos curtos para não se sobreporem.
+                      return isCompact(context) && l.length > 4 ? '${l.substring(0, 3)}.' : l;
                     }),
                     barGroups: [
                       for (var i = 0; i < areas.length; i++)

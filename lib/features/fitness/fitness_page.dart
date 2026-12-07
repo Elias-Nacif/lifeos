@@ -230,7 +230,7 @@ class FitnessPage extends ConsumerWidget {
   }
 
   Widget _stat(BuildContext context, String label, String value) => SizedBox(
-        width: cw(context, 210, 150),
+        width: statWidth(context, 210),
         child: Card(
           child: Padding(
             padding: const EdgeInsets.all(14),

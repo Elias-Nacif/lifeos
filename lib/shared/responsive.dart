@@ -103,3 +103,9 @@ class AdaptiveRow extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: out);
   }
 }
+
+/// Largura dos cartões de números (Realizado, Saldo, Receitas…): no celular,
+/// dois por linha ocupando a largura (página com 24 px de margem e 12 entre eles).
+double statWidth(BuildContext context, double desktop) => isCompact(context)
+    ? ((MediaQuery.sizeOf(context).width - 48 - 14) / 2).floorToDouble()
+    : desktop;
