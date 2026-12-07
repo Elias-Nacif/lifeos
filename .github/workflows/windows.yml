@@ -28,6 +28,10 @@ jobs:
           flutter create --platforms=windows --org br.com.lifeos --project-name lifeos .
           Copy-Item assets\app_icon.ico windows\runner\resources\app_icon.ico -Force
           (Get-Content windows\runner\main.cpp) -replace 'L"lifeos"', 'L"LifeOS"' | Set-Content windows\runner\main.cpp
+          # Visual Studio 2026 trata o cabeçalho <experimental/coroutine> (usado pelo
+          # plugin de notificações para Windows) como erro; a definição abaixo o libera.
+          (Get-Content windows\CMakeLists.txt) -replace '^(project\(.*\))$', "`$1`nadd_compile_definitions(_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)" | Set-Content windows\CMakeLists.txt
+          Select-String -Path windows\CMakeLists.txt -Pattern 'SILENCE_EXPERIMENTAL'
 
       - name: Dependências e código gerado (Drift)
         run: |
