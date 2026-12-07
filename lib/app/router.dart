@@ -44,8 +44,8 @@ const allDestinations = <AppDestination>[
 List<AppDestination> visibleDestinations({required bool finance}) =>
     [for (final d in allDestinations) if (d.path != '/financas' || finance) d];
 
-GoRouter createRouter() => GoRouter(
-      initialLocation: '/',
+GoRouter createRouter({String initialLocation = '/'}) => GoRouter(
+      initialLocation: initialLocation,
       routes: [
         ShellRoute(
           builder: (context, state, child) =>

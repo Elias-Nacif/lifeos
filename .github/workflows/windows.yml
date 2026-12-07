@@ -160,3 +160,42 @@ jobs:
             artefatos/LifeOS-Android/*.apk
             artefatos/LifeOS-Setup/*.exe
           fail_on_unmatched_files: false
+
+  telas:
+    # Capturas de tela em tamanho de celular (revisão de layout sem aparelho).
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Dependências
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libsqlite3-dev zip
+          flutter pub get
+          dart run build_runner build --delete-conflicting-outputs
+
+      - name: Capturar telas
+        continue-on-error: true
+        env:
+          LIFEOS_SCREENSHOTS: '1'
+        run: flutter test test/screenshots_test.dart --update-goldens --reporter expanded
+
+      - name: Empacotar
+        run: |
+          mkdir -p saida
+          cd test && zip -qr ../saida/telas-celular.zip telas || echo "sem capturas"
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: telas
+          name: Capturas de tela (revisão)
+          prerelease: true
+          make_latest: false
+          body: Capturas automáticas das telas no tamanho de celular.
+          files: saida/telas-celular.zip
+          fail_on_unmatched_files: false

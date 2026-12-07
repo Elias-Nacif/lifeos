@@ -14,6 +14,7 @@ import '../../state/providers.dart';
 import '../agenda/event_editor.dart';
 import '../tasks/task_editor.dart';
 import '../tasks/tasks_page.dart' show openProjectEditor;
+import '../../shared/responsive.dart';
 
 class ChurchPage extends StatelessWidget {
   const ChurchPage({super.key});
@@ -141,7 +142,36 @@ class PrayerTab extends ConsumerWidget {
       SectionCard(
         title: 'Distribuição semanal',
         icon: Icons.view_week_outlined,
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        child: isCompact(context)
+            // Celular: um dia por linha (sete colunas não cabem na largura).
+            ? Column(children: [
+                for (final d in order)
+                  Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.only(bottom: 6),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      color: d == now.weekday
+                          ? Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.5)
+                          : Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.4),
+                    ),
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      SizedBox(
+                          width: 52,
+                          child: Text(weekdayShortPt[d]!,
+                              style: const TextStyle(fontWeight: FontWeight.w700))),
+                      Expanded(
+                        child: Text(
+                          (dist[d] ?? const <PrayerSubjectRow>[]).isEmpty
+                              ? '—'
+                              : dist[d]!.map((s) => s.name).join(', '),
+                        ),
+                      ),
+                    ]),
+                  ),
+              ])
+            : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           for (final d in order)
             Expanded(
               child: Container(

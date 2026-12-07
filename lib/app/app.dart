@@ -7,8 +7,12 @@ import 'router.dart';
 import 'theme.dart';
 
 class LifeOsApp extends ConsumerStatefulWidget {
-  const LifeOsApp({super.key, this.onDispose, this.startupMessage});
+  const LifeOsApp(
+      {super.key, this.onDispose, this.startupMessage, this.initialLocation = '/'});
   final VoidCallback? onDispose;
+
+  /// Tela inicial (usado pelas capturas de tela automáticas).
+  final String initialLocation;
 
   /// Mensagem mostrada ao abrir (ex.: resultado de uma restauração de backup).
   final String? startupMessage;
@@ -18,7 +22,7 @@ class LifeOsApp extends ConsumerStatefulWidget {
 }
 
 class _LifeOsAppState extends ConsumerState<LifeOsApp> {
-  final _router = createRouter();
+  late final _router = createRouter(initialLocation: widget.initialLocation);
   final _messenger = GlobalKey<ScaffoldMessengerState>();
 
   @override

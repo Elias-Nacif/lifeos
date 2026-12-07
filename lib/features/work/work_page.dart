@@ -80,25 +80,60 @@ class _PunchTab extends ConsumerWidget {
             title: 'Ponto de hoje',
             icon: Icons.schedule,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                Text(formatTime(now),
-                    style: const TextStyle(fontSize: 56, fontWeight: FontWeight.w800, height: 1)),
-                const SizedBox(width: 8),
-                const Text('agora'),
-                const Spacer(),
-                Flexible(
-                  child: Text(
-                    activeRow == null
-                        ? 'Nenhum contrato vigente — cadastre em "Contratos".'
-                        : 'Contrato vigente: ${activeRow.name} · '
-                            '${formatMinutes(activeRow.weeklyMinutes)}/semana\n'
-                            'Previsto hoje: ${expected == 0 ? 'sem expediente' : formatMinutes(expected)}'
-                            '${exToday == null ? '' : ' (${exToday.kind.label})'}',
-                    textAlign: TextAlign.end,
-                  ),
-                ),
-              ]),
+              Builder(builder: (context) {
+                final compact = isCompact(context);
+                final clock = Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(formatTime(now),
+                          style: TextStyle(
+                              fontSize: compact ? 44 : 56, fontWeight: FontWeight.w800, height: 1)),
+                      const SizedBox(width: 8),
+                      const Text('agora'),
+                    ]);
+                final info = Text(
+                  activeRow == null
+                      ? 'Nenhum contrato vigente — cadastre em "Contratos".'
+                      : 'Contrato vigente: ${activeRow.name} · '
+                          '${formatMinutes(activeRow.weeklyMinutes)}/semana\n'
+                          'Previsto hoje: ${expected == 0 ? 'sem expediente' : formatMinutes(expected)}'
+                          '${exToday == null ? '' : ' (${exToday.kind.label})'}',
+                  textAlign: compact ? TextAlign.start : TextAlign.end,
+                  style: compact
+                      ? TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)
+                      : null,
+                );
+                // Celular: relógio em cima e informação do contrato embaixo.
+                if (compact) {
+                  return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    clock,
+                    const SizedBox(height: 8),
+                    info,
+                  ]);
+                }
+                return Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                  clock,
+                  const Spacer(),
+                  Flexible(child: info),
+                ]);
+              }),
               const SizedBox(height: 16),
+              // Celular: um botão por linha, com altura livre para o texto.
+              if (isCompact(context))
+                Column(children: [
+                  for (final t in PunchType.values)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: _PunchButton(
+                        type: t,
+                        isNext: t == next,
+                        lastAt: punches.where((p) => p.type == t).map((p) => p.at).lastOrNull,
+                        onTap: () => registerPunch(context, ref, t),
+                      ),
+                    ),
+                ])
+              else
               GridView.count(
                 crossAxisCount: 2,
                 shrinkWrap: true,
@@ -267,12 +302,17 @@ class _PunchButton extends StatelessWidget {
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-            Text(type.label, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: fg)),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, mainAxisSize: MainAxisSize.min, children: [
+            Text(type.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: fg)),
             Text(
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               isNext
-                  ? 'Próxima batida — clique para registrar'
-                  : (done ? '✓ registrada às ${formatTime(lastAt!)}' : 'Clique para registrar'),
+                  ? 'Próxima batida — toque para registrar'
+                  : (done ? '✓ registrada às ${formatTime(lastAt!)}' : 'Toque para registrar'),
               style: TextStyle(fontSize: 12.5, color: fg ?? (done ? Colors.green.shade800 : scheme.onSurfaceVariant)),
             ),
           ]),

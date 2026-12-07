@@ -32,7 +32,8 @@ class PageHeader extends StatelessWidget {
     );
     // Celular: título em cima, ações embaixo (quebrando linha se precisar).
     if (isCompact(context)) {
-      return Padding(
+      return Container(
+        width: double.infinity,
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
