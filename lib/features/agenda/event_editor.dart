@@ -334,7 +334,7 @@ class _EventEditorDialogState extends State<EventEditorDialog> {
                   validator: (v) =>
                       (v == null || v.trim().isEmpty) ? 'Informe um título' : null,
                 ),
-                Row(children: [
+                AdaptiveRow(children: [
                   Expanded(
                       child: AreaDropdown(
                           value: _area, onChanged: (a) => setState(() => _area = a))),
@@ -352,7 +352,7 @@ class _EventEditorDialogState extends State<EventEditorDialog> {
                   ),
                 ]),
                 const SizedBox(height: 12),
-                Row(children: [
+                AdaptiveRow(children: [
                   Expanded(
                     flex: 3,
                     child: DateField(

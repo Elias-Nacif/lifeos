@@ -94,7 +94,7 @@ class _FinancePageState extends ConsumerState<FinancePage> {
 
     return Scaffold(
       body: ListView(padding: const EdgeInsets.only(bottom: 48), children: [
-        PageHeader(title: 'Finanças', subtitle: 'Dados guardados só neste computador', actions: [
+        PageHeader(title: 'Finanças', subtitle: 'Dados guardados só neste aparelho', actions: [
           IconButton(
               onPressed: () => setState(() => _month = DateTime(_month.year, _month.month - 1)),
               icon: const Icon(Icons.chevron_left)),

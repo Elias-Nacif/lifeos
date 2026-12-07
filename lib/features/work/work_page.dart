@@ -121,7 +121,7 @@ class _PunchTab extends ConsumerWidget {
               const SizedBox(height: 16),
               // Celular: um botão por linha, com altura livre para o texto.
               if (isCompact(context))
-                Column(children: [
+                Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   for (final t in PunchType.values)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 8),
@@ -436,7 +436,9 @@ class _StatsTabState extends ConsumerState<_StatsTab> {
         icon: Icons.table_rows_outlined,
         child: days.isEmpty
             ? const EmptyHint('Sem expediente previsto ou realizado no período.')
-            : Table(
+            : hScroll(context, SizedBox(
+                width: isCompact(context) ? 640 : null,
+                child: Table(
                 columnWidths: const {0: FlexColumnWidth(2)},
                 children: [
                   TableRow(children: [
@@ -461,6 +463,7 @@ class _StatsTabState extends ConsumerState<_StatsTab> {
                     ]),
                 ],
               ),
+              )),
       ),
     ]);
   }

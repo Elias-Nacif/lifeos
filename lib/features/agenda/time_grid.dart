@@ -273,12 +273,17 @@ class EntryTile extends StatelessWidget {
           ),
           padding: const EdgeInsets.fromLTRB(6, 3, 4, 2),
           child: LayoutBuilder(builder: (context, c) {
-            return Column(
+            // Limites proporcionais ao tamanho de fonte do aparelho; o que não
+            // couber é cortado (sem faixas de estouro).
+            final k = MediaQuery.textScalerOf(context).scale(12) / 12;
+            return SingleChildScrollView(
+              physics: const NeverScrollableScrollPhysics(),
+              child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   entry.title,
-                  maxLines: c.maxHeight > 34 ? 2 : 1,
+                  maxLines: c.maxHeight > 34 * k ? 2 : 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 12,
@@ -286,7 +291,7 @@ class EntryTile extends StatelessWidget {
                     decoration: cancelled ? TextDecoration.lineThrough : null,
                   ),
                 ),
-                if (c.maxHeight > 30)
+                if (c.maxHeight > 30 * k)
                   Text(
                     '${formatInterval(entry.interval)}'
                     '${entry.location.isEmpty ? '' : ' · ${entry.location}'}',
@@ -295,6 +300,7 @@ class EntryTile extends StatelessWidget {
                     style: const TextStyle(fontSize: 11),
                   ),
               ],
+            ),
             );
           }),
         ),

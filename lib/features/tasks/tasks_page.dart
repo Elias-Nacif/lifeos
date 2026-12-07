@@ -273,7 +273,22 @@ class _TaskTile extends ConsumerWidget {
             ],
           ),
         ),
-        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+        trailing: isCompact(context)
+            ? PopupMenuButton<String>(
+                tooltip: 'Ações',
+                onSelected: (v) {
+                  if (v == 'agendar') context.go('/planejador?tarefa=${task.id}');
+                  if (v == 'editar') openTaskEditor(context, ref, task: task);
+                },
+                itemBuilder: (_) => [
+                  PopupMenuItem(
+                      value: 'agendar',
+                      enabled: canSchedule,
+                      child: const Text('Agendar no planejador')),
+                  const PopupMenuItem(value: 'editar', child: Text('Editar')),
+                ],
+              )
+            : Row(mainAxisSize: MainAxisSize.min, children: [
           IconButton(
             tooltip: canSchedule
                 ? 'Agendar no planejador'

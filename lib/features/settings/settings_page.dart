@@ -287,7 +287,7 @@ class _WeeklyEditor extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),
           child: Row(children: [
-            SizedBox(width: cw(context, 120, 78), child: Text(weekdayNamesPt[d]!)),
+            SizedBox(width: cw(context, 120, 52), child: Text(isCompact(context) ? weekdayShortPt[d]! : weekdayNamesPt[d]!)),
             Expanded(
               child: Wrap(
                 spacing: 6,

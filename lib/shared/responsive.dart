@@ -76,3 +76,30 @@ class AdaptiveDialog extends StatelessWidget {
     );
   }
 }
+
+/// Linha de campos de formulário: lado a lado no computador; no celular,
+/// um embaixo do outro (cada campo com a largura toda). Aceita os mesmos
+/// filhos de um `Row` de formulário: `Expanded(...)` e espaçadores
+/// `SizedBox(width: …)`.
+class AdaptiveRow extends StatelessWidget {
+  const AdaptiveRow({super.key, required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!isCompact(context)) return Row(children: children);
+    final out = <Widget>[];
+    for (final c in children) {
+      if (c is SizedBox && c.child == null && c.width != null) {
+        out.add(const SizedBox(height: 12));
+      } else if (c is Expanded) {
+        out.add(c.child);
+      } else if (c is Flexible) {
+        out.add(c.child);
+      } else {
+        out.add(c);
+      }
+    }
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: out);
+  }
+}

@@ -260,6 +260,30 @@ class _ScheduleTab extends ConsumerWidget {
       return const Center(
           child: EmptyHint('Abra uma disciplina e adicione seus horários de aula.'));
     }
+    if (isCompact(context)) {
+      // Celular: dias um embaixo do outro (sete colunas não cabem).
+      return ListView(padding: const EdgeInsets.all(16), children: [
+        for (var d = 1; d <= 7; d++)
+          if (slots.any((s) => s.weekday == d)) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 8, 4, 6),
+              child: Text(weekdayNamesPt[d]!, style: const TextStyle(fontWeight: FontWeight.w700)),
+            ),
+            for (final s in (slots.where((s) => s.weekday == d).toList()
+              ..sort((a, b) => a.startTime.compareTo(b.startTime))))
+              Card(
+                margin: const EdgeInsets.only(bottom: 8),
+                child: ListTile(
+                  onTap: () => openSlotDialog(context, ref, discipline: discs[s.disciplineId]!, slot: s),
+                  leading: Text('${s.startTime}\n${s.endTime}',
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  title: Text(discs[s.disciplineId]!.name),
+                  subtitle: s.room.isEmpty ? null : Text(s.room),
+                ),
+              ),
+          ],
+      ]);
+    }
     return ListView(padding: const EdgeInsets.all(24), children: [
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         for (var d = 1; d <= 7; d++)

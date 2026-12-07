@@ -221,6 +221,9 @@ void main() {
       for (final t in taps) {
         final f = find.text(t);
         if (f.evaluate().isNotEmpty) {
+          // Abas fora da tela (barra com rolagem) precisam aparecer antes do toque.
+          await tester.ensureVisible(f.last);
+          await tester.pump(const Duration(milliseconds: 300));
           await tester.tap(f.last, warnIfMissed: false);
           await settle();
           await tester.pump(const Duration(milliseconds: 400));

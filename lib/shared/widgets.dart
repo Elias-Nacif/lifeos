@@ -89,6 +89,11 @@ class SectionCard extends StatelessWidget {
   final Widget? trailing;
   final IconData? icon;
 
+  /// No celular, botões do cabeçalho do cartão descem para baixo do título
+  /// (assim o título não fica espremido); textos curtos, como contadores,
+  /// continuam ao lado.
+  bool _trailingBelow(BuildContext context) => isCompact(context) && trailing is! Text;
+
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -110,12 +115,12 @@ class SectionCard extends StatelessWidget {
                         .titleSmall
                         ?.copyWith(fontWeight: FontWeight.w600)),
               ),
-              if (trailing != null && !isCompact(context)) trailing!,
+              if (trailing != null && !_trailingBelow(context)) trailing!,
             ]),
             // No celular, botões do cabeçalho do painel descem para baixo do título.
-            if (trailing != null && isCompact(context)) ...[
+            if (trailing != null && _trailingBelow(context)) ...[
               const SizedBox(height: 8),
-              Align(alignment: Alignment.centerLeft, child: hScroll(context, trailing!)),
+              Align(alignment: Alignment.centerLeft, child: trailing!),
             ],
             const SizedBox(height: 12),
             child,

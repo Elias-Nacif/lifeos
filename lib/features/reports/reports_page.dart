@@ -190,8 +190,11 @@ class _ReportBody extends StatelessWidget {
           child: areas.isEmpty
               ? const EmptyHint('Sem compromissos no período.')
               : SizedBox(
-                  height: 260,
-                  child: Row(children: [
+                  // Celular: gráfico em cima e legenda embaixo.
+                  height: isCompact(context) ? 430 : 260,
+                  child: Flex(
+                      direction: isCompact(context) ? Axis.vertical : Axis.horizontal,
+                      children: [
                     Expanded(
                       child: PieChart(PieChartData(
                         sectionsSpace: 2,

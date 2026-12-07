@@ -11,6 +11,7 @@ import '../../shared/format.dart';
 import '../../shared/widgets.dart';
 import '../../state/providers.dart';
 import '../agenda/event_editor.dart';
+import '../../shared/responsive.dart';
 
 /// Vida pessoal: eventos e o modo Convite.
 class PersonalPage extends StatelessWidget {
@@ -161,13 +162,8 @@ class _InviteTile extends ConsumerWidget {
     Future<void> set(InviteStatus s) =>
         runAction(context, () => repo.setStatus(invite.id, s), success: 'Convite: ${s.label.toLowerCase()}.');
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Container(width: 4, height: 48, color: areaColor(LifeArea.fromName(invite.area))),
-        const SizedBox(width: 10),
-        Expanded(
-          child: InkWell(
+    final compact = isCompact(context);
+    final info = InkWell(
             onTap: () => openInviteDialog(context, ref, invite: invite),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(invite.title, style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -181,20 +177,37 @@ class _InviteTile extends ConsumerWidget {
                 Text('⚠ Possível conflito com: ${conflicts.map((c) => c.title).join(', ')}',
                     style: TextStyle(color: Theme.of(context).colorScheme.error)),
             ]),
-          ),
-        ),
-        Wrap(spacing: 6, children: [
-          if (status.isOpen) ...[
-            FilledButton.tonal(onPressed: () => set(InviteStatus.confirmado), child: const Text('Confirmar')),
-            OutlinedButton(onPressed: () => set(InviteStatus.recusado), child: const Text('Recusar')),
-            if (status == InviteStatus.recebido)
-              TextButton(onPressed: () => set(InviteStatus.pendente), child: const Text('Manter pendente')),
-          ],
-          if (status == InviteStatus.confirmado)
-            OutlinedButton(onPressed: () => set(InviteStatus.cancelado), child: const Text('Cancelar')),
-          if (status == InviteStatus.recusado)
-            TextButton(onPressed: () => set(InviteStatus.pendente), child: const Text('Reconsiderar')),
-        ]),
+          );
+    final buttons = Wrap(spacing: 6, runSpacing: 4, children: [
+      if (status.isOpen) ...[
+        FilledButton.tonal(onPressed: () => set(InviteStatus.confirmado), child: const Text('Confirmar')),
+        OutlinedButton(onPressed: () => set(InviteStatus.recusado), child: const Text('Recusar')),
+        if (status == InviteStatus.recebido)
+          TextButton(onPressed: () => set(InviteStatus.pendente), child: const Text('Manter pendente')),
+      ],
+      if (status == InviteStatus.confirmado)
+        OutlinedButton(onPressed: () => set(InviteStatus.cancelado), child: const Text('Cancelar')),
+      if (status == InviteStatus.recusado)
+        TextButton(onPressed: () => set(InviteStatus.pendente), child: const Text('Reconsiderar')),
+    ]);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: compact
+          // Celular: informações em cima, botões embaixo (largura total).
+          ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Container(width: 4, height: 48, color: areaColor(LifeArea.fromName(invite.area))),
+                const SizedBox(width: 10),
+                Expanded(child: info),
+              ]),
+              const SizedBox(height: 6),
+              Padding(padding: const EdgeInsets.only(left: 14), child: buttons),
+            ])
+          : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Container(width: 4, height: 48, color: areaColor(LifeArea.fromName(invite.area))),
+        const SizedBox(width: 10),
+        Expanded(child: info),
+        buttons,
       ]),
     );
   }

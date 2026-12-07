@@ -184,7 +184,7 @@ class _TaskEditorDialogState extends ConsumerState<TaskEditorDialog> {
                   validator: (v) =>
                       (v == null || v.trim().isEmpty) ? 'Informe um nome' : null,
                 ),
-                Row(children: [
+                AdaptiveRow(children: [
                   Expanded(
                       child: AreaDropdown(
                           value: _area, onChanged: (a) => setState(() => _area = a))),
@@ -198,7 +198,7 @@ class _TaskEditorDialogState extends ConsumerState<TaskEditorDialog> {
                   ),
                 ]),
                 const SizedBox(height: 12),
-                Row(children: [
+                AdaptiveRow(children: [
                   Expanded(
                     child: DropdownButtonFormField<Priority>(
                       initialValue: _priority,
@@ -226,7 +226,7 @@ class _TaskEditorDialogState extends ConsumerState<TaskEditorDialog> {
                   ),
                 ]),
                 const SizedBox(height: 12),
-                Row(children: [
+                AdaptiveRow(children: [
                   Expanded(
                     flex: 3,
                     child: DateField(
@@ -257,7 +257,7 @@ class _TaskEditorDialogState extends ConsumerState<TaskEditorDialog> {
                   ),
                 ]),
                 const SizedBox(height: 12),
-                Row(children: [
+                AdaptiveRow(children: [
                   Expanded(
                     child: TextFormField(
                       controller: _estimate,
