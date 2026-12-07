@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   windows:
     runs-on: windows-latest
@@ -126,3 +129,33 @@ jobs:
           name: LifeOS-Android
           path: saida/*.apk
           if-no-files-found: error
+
+  publicar:
+    # Publica os instaladores na página "Releases" do repositório
+    # (dá para baixar direto pelo celular ou pelo computador).
+    needs: [android, windows]
+    if: always() && (needs.android.result == 'success' || needs.windows.result == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artefatos
+
+      - name: Versão
+        id: v
+        run: echo "versao=$(grep '^version:' pubspec.yaml | sed 's/version: //; s/+.*//')" >> "$GITHUB_OUTPUT"
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.versao }}
+          name: LifeOS ${{ steps.v.outputs.versao }}
+          body: |
+            **Celular (Android):** baixe o arquivo `.apk` no celular e toque nele para instalar.
+            **Computador (Windows):** baixe o `LifeOS-Setup-….exe` e dê dois cliques.
+            Passo a passo em docs/CELULAR.md e docs/INSTALACAO.md.
+          files: |
+            artefatos/LifeOS-Android/*.apk
+            artefatos/LifeOS-Setup/*.exe
+          fail_on_unmatched_files: false
