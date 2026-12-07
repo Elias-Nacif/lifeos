@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+
+/// Largura abaixo da qual o LifeOS usa o layout de celular.
+const compactBreakpoint = 700.0;
+
+/// `true` em telas estreitas (celular em pé, janelas muito estreitas).
+bool isCompact(BuildContext context) =>
+    MediaQuery.sizeOf(context).width < compactBreakpoint;
+
+/// Largura fixa adaptada: [desktop] em telas largas, [mobile] no celular.
+double cw(BuildContext context, double desktop, double mobile) =>
+    isCompact(context) ? mobile : desktop;
+
+/// Envolve controles largos (ex.: botões segmentados) em rolagem horizontal
+/// no celular, para nunca estourarem a largura da tela.
+Widget hScroll(BuildContext context, Widget child) => isCompact(context)
+    ? SingleChildScrollView(scrollDirection: Axis.horizontal, child: child)
+    : child;
+
+/// Diálogo de edição com o mesmo conteúdo nas duas plataformas:
+/// * desktop: [AlertDialog] centralizado, com a largura pedida;
+/// * celular: tela cheia, com título e botão de fechar no topo e as ações
+///   fixas embaixo.
+///
+/// Aceita os mesmos parâmetros usados nos `AlertDialog` do app; se o
+/// conteúdo vier embrulhado num `SizedBox(width: …)`, essa largura só vale
+/// no desktop.
+class AdaptiveDialog extends StatelessWidget {
+  const AdaptiveDialog({
+    super.key,
+    this.title,
+    required this.content,
+    this.actions = const [],
+  });
+
+  final Widget? title;
+  final Widget content;
+  final List<Widget> actions;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!isCompact(context)) {
+      return AlertDialog(title: title, content: content, actions: actions);
+    }
+    final body = content is SizedBox && (content as SizedBox).child != null
+        ? (content as SizedBox).child!
+        : content;
+    return Dialog.fullscreen(
+      child: Scaffold(
+        appBar: AppBar(
+          title: title,
+          leading: IconButton(
+            tooltip: 'Fechar',
+            icon: const Icon(Icons.close),
+            onPressed: () => Navigator.of(context).maybePop(),
+          ),
+        ),
+        body: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          child: body,
+        ),
+        bottomNavigationBar: actions.isEmpty
+            ? null
+            : SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+                  child: Wrap(
+                    alignment: WrapAlignment.end,
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: actions,
+                  ),
+                ),
+              ),
+      ),
+    );
+  }
+}

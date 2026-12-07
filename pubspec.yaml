@@ -1,0 +1,75 @@
+name: lifeos
+description: LifeOS — sistema integrado de gestão pessoal, agenda e produtividade (offline-first, sem IA).
+publish_to: none
+version: 1.1.0+6
+
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+  flutter: ">=3.35.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Núcleo de domínio em Dart puro (reutilizável no mobile)
+  lifeos_core:
+    path: packages/lifeos_core
+
+  # Estado e navegação
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.8.1
+
+  # Persistência local (SQLite via Drift)
+  drift: ^2.26.0
+  drift_flutter: ^0.2.4
+  path_provider: ^2.1.5
+  path: ^1.9.0
+
+  # Utilidades
+  intl: any            # versão fixada pelo flutter_localizations
+  uuid: ^4.5.1
+  file_selector: ^1.0.3
+  url_launcher: ^6.3.1
+
+  # Notificações nativas no desktop (Windows/macOS/Linux)
+  local_notifier: ^0.1.6
+  # Celular (Android/iOS): notificações agendadas no sistema e compartilhamento
+  flutter_local_notifications: ^19.4.2
+  timezone: ^0.10.1
+  share_plus: ^10.1.4
+
+  # Janela e bandeja do sistema (continua rodando com a janela fechada)
+  window_manager: ^0.4.3
+  tray_manager: ^0.2.3
+
+  # Relatórios: gráficos e exportação PDF/XLSX
+  fl_chart: ">=0.70.2 <2.0.0"
+  pdf: ^3.11.1
+  excel: ^4.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  drift_dev: ^2.26.0
+  build_runner: ^2.4.15
+  flutter_launcher_icons: ^0.14.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/app_icon.ico
+    - assets/app_icon.png
+    - assets/fonts/DejaVuSans.ttf
+    - assets/fonts/DejaVuSans-Bold.ttf
+
+# Ícone do app no Android (gerado no build: dart run flutter_launcher_icons)
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/app_icon.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/app_icon.png"
+  min_sdk_android: 21

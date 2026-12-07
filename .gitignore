@@ -1,0 +1,29 @@
+# Flutter/Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+coverage/
+
+# Código gerado (recriado com build_runner)
+*.g.dart
+
+# Dados locais
+*.sqlite
+*.sqlite-journal
+sqlite3.dll
+
+# Gerados no build
+installer/Output/
+/windows/
+
+# Assinatura do Android (fica só nos segredos do GitHub)
+android/key.properties
+*.jks
+*.keystore
