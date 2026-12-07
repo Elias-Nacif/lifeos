@@ -145,7 +145,8 @@ jobs:
 
       - name: Versão
         id: v
-        run: echo "versao=$(grep '^version:' pubspec.yaml | sed 's/version: //; s/+.*//')" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "versao=$(grep '^version:' pubspec.yaml | sed 's/version: //; s/+.*//')" >> "$GITHUB_OUTPUT"
 
       - uses: softprops/action-gh-release@v2
         with:
